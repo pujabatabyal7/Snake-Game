@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #4b0d81;
+}
+
+.world {
+  perspective: 1000px;
+}
+
+
+.controller {
+  width: 600px;
+  height: 600px;
+}
+
+.controller:hover .game {
+  transform: rotateX(65deg) rotateZ(15deg);
+}
+
+.controller:active .game {
+  transform: rotateX(30deg) rotateZ(45deg);
+}
+
+.game {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(60deg);
+  transition: 0.5s;
+}
+
+
+.board {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: #ff00a6;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: 0.4s;
+}
+.b1 { transform: translate(0px, 0px); }
+.b2 { transform: translate(250px, 0px); }
+.b3 { transform: translate(0px, 250px); }
+.b4 { transform: translate(250px, 250px); }
+
+.bridge {
+  position: absolute;
+  background: #8e44ad;
+  height: 40px;
+  width: 50px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+
+.br1 { transform: translate(200px, 80px); } /* b1 → b2 */
+.br2 { transform: translate(80px, 200px) rotate(90deg); } /* b1 → b3 */
+.br3 { transform: translate(450px, 80px) rotate(90deg); } /* b2 → b4 */
+.br4 { transform: translate(200px, 450px); } /* b3 → b4 */
+
+.board:hover {
+  transform: scale(1.5) translateZ(50px);
+  z-index: 10;
+}
+
+
+.game:hover .board {
+  opacity: 0.5;
+}
+
+.game .board:hover {
+  opacity: 1;
+}
